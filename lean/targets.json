@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-140942-ECA0-KageyA329278TriangularResidueDescents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, define row $n$ of the table by\n\n$$ T(n,k)=\\left(\\frac{k(k+1)}{2}\\right)\\bmod 2^n,\\qquad k=0,1,\\ldots,2^n-1. $$\n\nProve that exactly $2^{n-1}-1$ indices $0\\le k<2^n-1$ satisfy $T(n,k+1)<T(n,k)$.",
+          "title": "Kagey’s OEIS A329278 conjecture on descents of triangular residues",
+          "value": "The conjecture quantifies the balance of rises and drops in the triangular-number permutation modulo a power of two."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，定义表的第 $n$ 行\n\n$$ T(n,k)=\\left(\\frac{k(k+1)}{2}\\right)\\bmod 2^n,\\qquad k=0,1,\\ldots,2^n-1. $$\n\n证明在 $0\\le k<2^n-1$ 的整数下标中，恰有 $2^{n-1}-1$ 个满足 $T(n,k+1)<T(n,k)$。",
+          "title": "Kagey 的 OEIS A329278 三角数余数下降计数猜想",
+          "value": "该猜想量化了三角数模二的幂所得排列中相邻项的升降分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "A329278, COMMENTS, first paragraph, “Conjecture: for n > 0, the n-th row has 2^(n-1)-1 descents.” The entry heading and MAPLE give the row formula and indices. The AUTHOR line credits Peter Kagey and is dated 11 November 2019.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey posed the conjecture in OEIS A329278 in 2019. The cited TrureTuring Lean theorem proves the stated count for every positive row.",
+        "revision": "07af240b93a126c39306450983239f1df8de4539",
+        "sha256": "ec6656fcf47d6f8241527e706a1e70dc939ee1e313bce1142b63d2a2a7190084"
+      },
+      "state": "preparing",
+      "target_digest": "ca7af1d67d230aaa0e420e1d1c31965184ccf48c47bf91eda673f53d57687807"
+    }
+  }
 }
