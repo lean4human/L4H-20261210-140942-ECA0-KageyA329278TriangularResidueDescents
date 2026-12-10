@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The antecedent holds at n = 1 and excludes n = 0, the one-entry row listed in the source examples.",
+      "clause": "positive-row-index",
+      "conclusion": "For each admissible n the target imposes the same exact count equality with n substituted throughout.",
+      "definitions": "The row index n controls both the length 2^n and the modulus used for every entry of that row.",
+      "dependencies": "Lean’s natural order expresses integer positivity on the stated domain and ensures n-1 agrees with integer subtraction.",
+      "hypotheses": "The sole row hypothesis is 0 < n, exactly as in the opening words of the OEIS conjecture.",
+      "nonvacuity": "The value n = 1 satisfies the antecedent, and all larger natural numbers satisfy it as well.",
+      "quantifiers": "The universal binder runs over all natural numbers, and the implication restricts the row index to the positive integers.",
+      "scope_and_credit": "The universal positive range comes from the first COMMENTS paragraph of Kagey’s A329278 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left end is k = 0. The entry at k = 2^n-1 belongs to the row and can be reached as the last successor.",
+      "clause": "ordered-triangular-residue-row",
+      "conclusion": "The counted entries come from the specified row in increasing k, and the target uses this formula for each pair.",
+      "definitions": "The local T returns the triangular number k(k+1)/2 reduced modulo 2^n, matching the displayed row formula.",
+      "dependencies": "The formula uses natural multiplication, division, exponentiation and remainder. The finite range supplies the indices and k+1 specifies adjacency.",
+      "hypotheses": "The target evaluates T at natural indices in adjacent pairs inside the row, with the range controlling membership.",
+      "nonvacuity": "At n = 1 the row contains both indices 0 and 1 and their residues are 0 and 1 respectively.",
+      "quantifiers": "For each positive n the displayed formula supplies entries for all integer k from 0 through 2^n-1.",
+      "scope_and_credit": "The A329278 heading gives the row formula and the MAPLE loop gives the indices. The permutation property supplies context for the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The computation at k = 0 gives zero, and a triangular number equal to the modulus would also yield zero.",
+      "clause": "integer-division-and-least-residue",
+      "conclusion": "For every entry the value of Lean’s remainder lies in the interval from 0 through 2^n-1 and represents the specified residue.",
+      "definitions": "The consecutive factors make k(k+1) even, so the Lean natural quotient by 2 gives the exact nonnegative integer quotient.",
+      "dependencies": "Only the ordinary natural quotient and remainder operations are needed. Divisibility by 2 follows from consecutive factors.",
+      "hypotheses": "The index k is nonnegative, and the modulus 2^n is positive on every admitted row.",
+      "nonvacuity": "For n = 2 and k = 3 the triangular number is 6 and its least nonnegative residue modulo 4 is 2.",
+      "quantifiers": "For every positive row index n and each k used by the target, the remainder is taken after evaluating the triangular number.",
+      "scope_and_credit": "The remainder convention makes explicit the operation in the A329278 heading and the irem expression in MAPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first left index is zero and the last possible one is 2^n-2. The last entry is compared only to its predecessor.",
+      "clause": "adjacent-strict-descents",
+      "conclusion": "The filter retains precisely the left indices of strict downward steps and the cardinality counts them once each.",
+      "definitions": "An adjacent strict descent means the next value T at k+1 is less than the current value T at k.",
+      "dependencies": "Finset.range gives the left indices, filter applies the natural strict order, and card counts the retained indices.",
+      "hypotheses": "A candidate index must be in the range so that k+1 is at most 2^n-1 and its two entries are in the same row.",
+      "nonvacuity": "At n = 1 there is one candidate pair. At n = 2 the pair at k = 2 goes from 3 to 2 and survives the filter.",
+      "quantifiers": "The finite range contains every natural k satisfying 0 <= k < 2^n-1, and the filter checks each of those indices.",
+      "scope_and_credit": "This expands the word descents in Kagey’s conjecture using the source’s row order, in agreement with the TrureTuring archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the right side is zero. For the next row n = 2 it is one and matches the displayed row.",
+      "clause": "exact-descent-count",
+      "conclusion": "The equality asserts precisely 2^(n-1)-1 strict adjacent descents, preserving both the exponent grouping and the count direction.",
+      "definitions": "The left side is the cardinality of the filtered index set, and the right side is a power of two with one subtracted.",
+      "dependencies": "The frozen statement uses finite-set cardinality and natural arithmetic. The cited upstream theorem proves it after its two definitions are unfolded.",
+      "hypotheses": "The hypothesis 0 < n makes n-1 a nonnegative exponent. The value 2^(n-1) is positive, so subtracting one is exact in ℕ.",
+      "nonvacuity": "The admissible row n = 2 exhibits the descent from 3 to 2, so the general target covers positive counts as well as zero.",
+      "quantifiers": "The equality is the target for every positive natural n, with the left side counting all eligible indices in that row.",
+      "scope_and_credit": "The equality is Kagey’s conjecture in A329278 COMMENTS paragraph 1. The later theorem kagey_a329278 is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f480cb0317ae0aa1a4145a7b6d4cc16b5d4e29f2add9ec5808863c8e53456f8a",
+  "repository": "lean4human/L4H-20261210-140942-ECA0-KageyA329278TriangularResidueDescents",
+  "reviewer_operation": "site-review-y4dKrgAZ8LTWkhZomquMF1agFHyyItJLwf8iMGPD4yc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement and Definitions and assumptions cover every part of the A329278 descent conjecture. The source heading and MAPLE fix the residue formula and ordered index range, and COMMENTS paragraph 1 supplies positivity and the exact count. The five anchored clauses account for the row quantifier, the ordered residues, the arithmetic convention, the strict adjacent comparison, and the cardinality equality. The same entry also records a separate semimagic-square construction with its own source coordinates.",
+  "source_digest": "ec6656fcf47d6f8241527e706a1e70dc939ee1e313bce1142b63d2a2a7190084",
+  "target_id": "proposition"
+}
